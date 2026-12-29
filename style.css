@@ -1,0 +1,280 @@
+/* ==========================================================
+   COLOURS: each page has a background and a darker title colour
+   ========================================================== */
+.home          { --background: #ff9ec7; --title: #c2186b; }
+.experience    { --background: #ffd84d; --title: #b35400; }
+.education     { --background: #7fd8a4; --title: #0f7a46; }
+.projects      { --background: #7cc4ff; --title: #1557b8; }
+.miscellaneous { --background: #bca4ff; --title: #6a35c9; }
+
+/* ==========================================================
+   SIZES: how the page follows the size of the window
+   ========================================================== */
+:root {
+  --page-width:    80%;      /* share of the window it takes */
+  --page-smallest: 800px;    /* it stays this wide until the window is too small for it */
+  --page-largest:  1100px;   /* it never gets wider than this */
+  --page-margin:   40px;     /* space above and below it */
+  --text-width:    680px;    /* paragraphs never get wider than this */
+  --stripe:        40px;     /* width of each background stripe */
+}
+
+:root {
+  --frame:  #d6d2ca;
+  --text:   #1a1a1a;
+}
+
+@font-face {
+  font-family: "Times Pixel";
+  src: url("fonts/times-pixel.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Times Pixel";
+  font-weight: bold;
+  src: url("fonts/times-pixel-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Times Pixel Title";
+  font-weight: bold;
+  src: url("fonts/times-pixel-title.woff2") format("woff2");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  /* The page is white with a little of its background colour mixed in.
+     A lower percentage makes it paler. For a white page, use 0%. */
+  --paper: color-mix(in srgb, var(--background) 7%, white);
+  margin: 0;
+  /* The space beside the page is whatever its width leaves over, at least 16px.
+     It is rounded to a whole pixel, or the pixel font would look blurry. */
+  padding: var(--page-margin) max(16px, round(down, (100% - clamp(var(--page-smallest), var(--page-width), var(--page-largest))) / 2, 1px));
+  color: var(--text);
+  font-family: "Times Pixel", "Times New Roman", Times, serif;
+  font-size: 20px;              /* this font is crisp at 20px and 40px */
+  line-height: 30px;
+}
+
+img { image-rendering: pixelated; }
+
+
+/* ---------- The grey frame and pale page ---------- */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 2 * var(--page-margin));
+  padding: 4px;
+  background: var(--frame);
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;   /* name on the left, clock on the right */
+  padding: 4px 12px;
+  background: var(--title);
+  color: #ffffff;
+}
+
+main {
+  flex: 1 0 auto;
+  min-height: 480px;
+  padding: 32px 40px 152px;     /* the space at the bottom is for the flowers */
+  background:
+    url("images/flowers/flowers.png") no-repeat right 32px bottom,
+    url("images/flowers/grass.png") repeat-x left bottom,
+    var(--paper);
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+
+/* ---------- Text ---------- */
+
+h1, h2 { margin: 0; font-weight: bold; }
+h1 {
+  margin-bottom: 28px;
+  color: var(--title);
+  font-family: "Times Pixel Title", "Times New Roman", Times, serif;
+  font-size: 34px;              /* the title font is crisp at 34px */
+  line-height: 44px;
+}
+p, ul { max-width: var(--text-width); margin: 0 0 16px; }
+a { color: var(--title); }
+a:hover { color: var(--text); }
+
+/* Lists have a little flower in the page's colour instead of a dot */
+ul { padding: 0; list-style: none; }
+li { position: relative; padding-left: 26px; }
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(#ffd340, #ffd340) center / 6px 2px no-repeat,
+    linear-gradient(#ffd340, #ffd340) center / 2px 6px no-repeat,
+    var(--title);
+  clip-path: polygon(4px 0, 10px 0, 10px 4px, 14px 4px, 14px 10px, 10px 10px, 10px 14px, 4px 14px, 4px 10px, 0 10px, 0 4px, 4px 4px);
+}
+.entry { margin-bottom: 40px; }
+
+
+/* ---------- The folder list on Miscellaneous ---------- */
+
+.folder { max-width: none; counter-reset: items; }
+.folder li {
+  display: grid;
+  grid-template-columns: 28px 280px 1fr;   /* icon, name, about */
+  gap: 0 12px;
+  padding: 3px 12px;
+  counter-increment: items;
+}
+.folder li::before { display: none; }            /* no flower here */
+.folder img { display: block; margin: 1px 0; }
+.folder a { color: inherit; text-decoration: none; }
+.folder a::after { content: ""; position: absolute; inset: 0; }      /* the whole line can be clicked */
+.folder a:focus-visible { outline: 0; }
+.folder li:not(.columns):hover, .folder li:focus-within { background: var(--title); color: #ffffff; }
+
+.folder .columns { margin-bottom: 6px; background: var(--frame); counter-increment: none; }
+.folder .columns b:first-child { grid-column: 1 / 3; }
+
+/* The number of items counts itself */
+.folder::after {
+  content: counter(items) " items";
+  display: block;
+  margin-top: 6px;
+  padding: 6px 12px 0;
+  border-top: 2px solid var(--frame);
+}
+
+
+/* ---------- Pictures ---------- */
+
+figure { margin: 0; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px; margin-top: 24px; }
+.gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; image-rendering: auto; }
+.gallery img, .me { background: #ffffff; border: 2px solid var(--title); }   /* a white border inside a thin line */
+.gallery img { padding: 8px; }
+figcaption { padding-top: 4px; }
+
+.me {
+  float: right;
+  width: 216px;
+  margin: 0 0 24px 40px;
+  padding: 10px;                /* the white border inside the line */
+}
+
+/* Entry titles look like selected text */
+h2 { display: table; margin-bottom: 8px; padding: 0 4px; font-size: 20px; background: var(--title); color: #ffffff; }
+
+
+/* ---------- Project cards ---------- */
+
+/* Up to 3 per row, and fewer in a small window. For up to 2 per row, change 30% to 45%. */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(220px, 30%), 1fr)); gap: 28px 24px; }
+.card {                         /* a small version of the grey frame around the page */
+  padding: 4px;
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset 0 0 0 4px var(--frame);
+}
+.card h2 { display: block; margin: 0; padding: 4px 12px; border-bottom: 4px solid var(--frame); }
+.card img { display: block; width: 100%; height: 180px; object-fit: cover; image-rendering: auto; border-bottom: 4px solid var(--frame); }
+.card p, .card details { margin: 12px 14px; }
+.card .dates { margin-bottom: -8px; color: #555555; }
+.card summary { width: fit-content; list-style: none; color: var(--title); text-decoration: underline; cursor: pointer; }
+.card summary::-webkit-details-marker { display: none; }
+.card summary:hover { color: var(--text); }
+.card .icon {                   /* an icon on a striped background, for a project without a picture */
+  padding: 46px 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: linear-gradient(90deg, var(--background) 50%, var(--lighter) 50%) left / 40px 100%;
+}
+
+
+/* ---------- Photo viewer (opens when a picture is clicked) ---------- */
+
+.viewer {
+  --width: min(100vw - 24px, 1100px);
+  position: fixed;
+  left: round(down, (100vw - var(--width)) / 2, 1px);
+  right: auto;
+  width: var(--width);
+  height: min(100vh - 48px, 120vw);
+  max-width: none;
+  max-height: none;
+  padding: 4px;
+  background: var(--frame);
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  color: var(--text);
+}
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: rgb(0 0 0 / 60%); }
+.viewer .photo { flex: 1; min-height: 0; margin: 4px 0; background: var(--paper); }
+.viewer img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.viewer .buttons { display: flex; justify-content: space-between; align-items: center; }
+.viewer button { padding: 4px 16px; background: var(--title); border: 0; color: #ffffff; font: inherit; cursor: pointer; }
+.viewer button:hover { background: color-mix(in srgb, var(--title) 80%, white); }
+.viewer .close { flex: none; margin: -4px -12px -4px 12px; text-decoration: underline; }
+.viewer button:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
+.viewer.single .buttons { display: none; }
+
+/* The bigger window that "Read more" opens on a project */
+.project { --width: min(100vw - 24px, 760px); top: 40px; bottom: auto; height: auto; max-height: calc(100vh - 80px); }
+.project .content { overflow: auto; margin-top: 4px; padding: 24px 28px 12px; background: var(--paper); }
+.project .content > img { display: block; width: 100%; height: 280px; margin-bottom: 20px; object-fit: contain; }
+.project .content > .icon {
+  padding: 84px 0;
+  image-rendering: pixelated;
+  background: linear-gradient(90deg, var(--background) 50%, var(--lighter) 50%) left / 40px 100%;
+}
+.project .dates { margin-bottom: 4px; color: #555555; }
+
+
+/* ---------- Background and menu ---------- */
+
+body {
+  /* Stripes: the page's own colour, then a lighter version of it.
+     A higher percentage makes them softer. For no stripes, use: background: var(--background); */
+  --lighter: color-mix(in srgb, var(--background) 82%, white);
+  min-height: 100vh;
+  background: linear-gradient(90deg, var(--background) 50%, var(--lighter) 50%) left / calc(2 * var(--stripe)) 100%;
+}
+
+nav { display: flex; flex-wrap: wrap; padding: 4px 0; }
+nav a { padding: 2px 12px; color: var(--text); text-decoration: none; }
+nav a[aria-current] { background: var(--title); color: #ffffff; }
+
+/* The tab under the mouse is a little lighter than the open page's tab.
+   A lower percentage makes it lighter. */
+nav a:hover:not([aria-current]) { background: color-mix(in srgb, var(--title) 80%, white); color: #ffffff; }
+
+
+/* ---------- Small windows ---------- */
+
+@media (max-width: 800px) {
+  /* The folder list shows the description under the name */
+  .folder li { grid-template-columns: 28px 1fr; }
+  .folder li > :last-child { grid-column: 2; }
+  .folder .columns b:last-child { display: none; }
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  body { padding: 12px 8px; }
+  .page { min-height: 0; }
+  main { padding: 24px 16px 136px; background-position: right 8px bottom, left bottom, 0 0; }
+  nav a { padding: 4px 8px; }
+  .me { float: none; display: block; margin: 0 0 24px; }
+}
