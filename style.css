@@ -165,7 +165,7 @@ figure { margin: 0; }
 .gallery .vertical { object-fit: contain; background: #ffffff; }
 
 /* For square frames */
-.gallery img { aspect-ratio: 1 / 1; object-fit: contain; } 
+.gallery.square img { aspect-ratio: 1 / 1; object-fit: contain; } 
 
 .me {
   float: right;
