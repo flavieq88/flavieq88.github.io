@@ -161,6 +161,8 @@ figure { margin: 0; }
 .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; image-rendering: auto; }
 .gallery img, .me { background: #ffffff; border: 2px solid var(--title); }   /* a white border inside a thin line */
 .gallery img { padding: 8px; }
+/* Vertical photos show whole, with black on the sides. js/viewer.js finds them and adds "vertical". */
+.gallery .vertical { object-fit: contain; background: linear-gradient(#000000, #000000) content-box, #ffffff; }
 figcaption { padding-top: 4px; }
 
 .me {

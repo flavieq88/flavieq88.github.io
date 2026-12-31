@@ -26,6 +26,14 @@ function show(number) {
   viewer.querySelector(".count").textContent = (current + 1) + " of " + photos.length;
 }
 
+// Marks the vertical photos, so that style.css can show them whole with black on the sides
+photos.forEach(photo => {
+  const picture = photo.querySelector("img");
+  const check = () => picture.classList.toggle("vertical", picture.naturalHeight > picture.naturalWidth);
+  picture.addEventListener("load", check);
+  check();
+});
+
 photos.forEach((photo, number) => {
   photo.querySelector("a").addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;   // still opens in a new tab
