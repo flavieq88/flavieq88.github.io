@@ -55,7 +55,7 @@ body {
   line-height: 30px;
 }
 
-img { image-rendering: pixelated; }
+.folder img, .icon { image-rendering: pixelated; }
 
 
 /* ---------- The grey frame and pale page ---------- */
@@ -170,7 +170,6 @@ figcaption { padding-top: 4px; }
   width: min(340px, 45%);
   margin: 0 0 24px 40px;
   padding: 10px;                /* the white border inside the line */
-  image-rendering: auto;
 }
 
 /* Entry titles look like selected text */
@@ -280,4 +279,26 @@ nav a:hover:not([aria-current]) { background: color-mix(in srgb, var(--title) 80
   main { padding: 24px 16px 136px; background-position: right 8px bottom, left bottom, 0 0; }
   nav a { padding: 4px 8px; }
   .me { float: none; display: block; margin: 0 0 24px; }
+}
+
+
+/* The small logo beside the title, place and dates of a job or school. The bullets go under it. */
+.entry:has(.logo) { position: relative; min-height: 72px; padding-left: 92px; }
+/* .entry:has(.logo) ul { margin-left: -92px; } */
+.logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 2px solid var(--title);
+}
+
+@media (max-width: 600px) {
+  .entry:has(.logo) { min-height: 44px; padding-left: 58px; }
+  .entry:has(.logo) ul { margin-left: -58px; }
+  .logo { width: 44px; height: 44px; }
 }
