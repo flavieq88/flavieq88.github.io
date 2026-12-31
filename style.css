@@ -167,9 +167,10 @@ figcaption { padding-top: 4px; }
 
 .me {
   float: right;
-  width: 216px;
+  width: min(340px, 45%);
   margin: 0 0 24px 40px;
   padding: 10px;                /* the white border inside the line */
+  image-rendering: auto;
 }
 
 /* Entry titles look like selected text */
