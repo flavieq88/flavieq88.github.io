@@ -2,7 +2,7 @@
    COLOURS: each page has a background and a darker title colour
    ========================================================== */
 .home          { --background: #ff9ec7; --title: #c2186b; }
-.experience    { --background: #ffd84d; --title: #b35400; }
+.experience    { --background: #f3d772; --title: #b35400; }
 .education     { --background: #7fd8a4; --title: #0f7a46; }
 .projects      { --background: #7cc4ff; --title: #1557b8; }
 .miscellaneous { --background: #bca4ff; --title: #6a35c9; }
@@ -15,8 +15,8 @@
   --page-smallest: 800px;    /* it stays this wide until the window is too small for it */
   --page-largest:  1100px;   /* it never gets wider than this */
   --page-margin:   40px;     /* space above and below it */
-  --text-width:    680px;    /* paragraphs never get wider than this */
-  --stripe:        40px;     /* width of each background stripe */
+  --text-width:    none;    
+  --stripe:        30px;     /* width of each background stripe */
 }
 
 :root {
@@ -55,7 +55,7 @@ body {
   line-height: 30px;
 }
 
-img { image-rendering: pixelated; }
+.folder img, .icon { image-rendering: pixelated; }
 
 
 /* ---------- The grey frame and pale page ---------- */
@@ -161,13 +161,15 @@ figure { margin: 0; }
 .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; image-rendering: auto; }
 .gallery img, .me { background: #ffffff; border: 2px solid var(--title); }   /* a white border inside a thin line */
 .gallery img { padding: 8px; }
-/* Vertical photos show whole, with black on the sides. js/viewer.js finds them and adds "vertical". */
-.gallery .vertical { object-fit: contain; background: linear-gradient(#000000, #000000) content-box, #ffffff; }
-figcaption { padding-top: 4px; }
+/* Vertical photos show whole, with white on the sides. js/viewer.js finds them and adds "vertical". */
+.gallery .vertical { object-fit: contain; background: #ffffff; }
+
+/* For square frames */
+.gallery.square img { aspect-ratio: 1 / 1; object-fit: contain; } 
 
 .me {
   float: right;
-  width: 216px;
+  width: min(340px, 45%);
   margin: 0 0 24px 40px;
   padding: 10px;                /* the white border inside the line */
 }
@@ -279,4 +281,78 @@ nav a:hover:not([aria-current]) { background: color-mix(in srgb, var(--title) 80
   main { padding: 24px 16px 136px; background-position: right 8px bottom, left bottom, 0 0; }
   nav a { padding: 4px 8px; }
   .me { float: none; display: block; margin: 0 0 24px; }
+}
+
+
+/* The small logo beside the title, place and dates of a job or school. The bullets go under it. */
+.entry:has(.logo) { position: relative; min-height: 72px; padding-left: 92px; }
+/* .entry:has(.logo) ul { margin-left: -92px; } */
+.logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 2px solid var(--title);
+}
+
+@media (max-width: 600px) {
+  .entry:has(.logo) { min-height: 44px; padding-left: 58px; }
+  .entry:has(.logo) ul { margin-left: -58px; }
+  .logo { width: 44px; height: 44px; }
+}
+
+/* ---------- Experience and Education: each job or school is a flower on a stem ---------- */
+
+:is(.experience, .education) main { overflow: clip; }          /* cuts the stem off at the grass */
+:is(.experience, .education) .entry { position: relative; display: grid; min-height: 0; padding: 0 0 0 64px; }
+:is(.experience, .education) .entry h2 { justify-self: start; }
+:is(.experience, .education) .entry ul { margin-left: 0; }
+:is(.experience, .education) .dates { display: block; }
+:is(.experience, .education) .entry:has(.logo) { grid-template-columns: 96px 1fr; column-gap: 16px; }
+:is(.experience, .education) .entry:has(.logo) > :not(.logo) { grid-column: 2; }
+:is(.experience, .education) .logo {                           /* as tall as the three lines beside it */
+  position: static;
+  grid-area: 1 / 1 / span 3;
+  width: 96px;
+  height: 96px;
+  margin: 0;
+  padding: 4px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 2px solid var(--title);
+}
+
+/* The stem starts at the first flower and grows down to the grass */
+:is(.experience, .education) .entry:first-of-type::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 33px;
+  height: 9999px;
+  background: url("images/flowers/stem.png") repeat-y;
+}
+
+/* The flowers. After five they start again from the first one. */
+:is(.experience, .education) .entry::before { content: ""; position: absolute; z-index: 1; left: 0; top: -2px; width: 33px; height: 33px; background: url("images/flowers/flower-2.png"); }
+:is(.experience, .education) .entry:nth-of-type(5n + 2)::before { background-image: url("images/flowers/flower-4.png"); }
+:is(.experience, .education) .entry:nth-of-type(5n + 3)::before { background-image: url("images/flowers/flower-5.png"); }
+:is(.experience, .education) .entry:nth-of-type(5n + 4)::before { background-image: url("images/flowers/flower-3.png"); }
+:is(.experience, .education) .entry:nth-of-type(5n)::before { background-image: url("images/flowers/flower-1.png"); }
+
+/* In a small window */
+@media (max-width: 600px) {
+  :is(.experience, .education) .entry { padding-left: 44px; }
+  :is(.experience, .education) .entry:has(.logo) { grid-template-columns: 68px 1fr; column-gap: 10px; }
+  :is(.experience, .education) .entry:has(.logo) > ul:not(.logo) { grid-column: 1 / 3; }
+  :is(.experience, .education) .logo { width: 68px; height: 68px; }
+}
+
+/* Whole-pixel columns, so the captions stay crisp */
+@media (min-width: 1100px) {
+  .gallery { grid-template-columns: repeat(3, round(down, (100% - 64px) / 3, 1px)); }
 }

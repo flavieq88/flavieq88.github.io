@@ -1,7 +1,7 @@
 // The photo viewer on the picture pages. A clicked photo opens large, with
 // Previous, Next and Close buttons. The arrow keys and Esc work too.
 // You don't need to change this file when you add photos.
-const photos = [...document.querySelectorAll(".gallery figure")];
+let photos = [...document.querySelectorAll(".gallery figure")];
 let current = 0;
 
 const viewer = document.createElement("dialog");
@@ -38,7 +38,9 @@ photos.forEach((photo, number) => {
   photo.querySelector("a").addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;   // still opens in a new tab
     event.preventDefault();
-    show(number);
+    photos = [...photo.closest(".gallery").querySelectorAll("figure")];   // only this gallery's photos
+    viewer.classList.toggle("single", photos.length < 2);
+    show(photos.indexOf(photo));
     viewer.showModal();
     viewer.querySelector(photos.length > 1 ? ".next" : ".close").focus();
   });
